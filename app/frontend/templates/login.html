@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — LLM Observability and Cost Gateway</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="center-screen">
+    <div class="auth-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
+        <div class="brand-icon-wrap" style="background:#0B1B33;color:#3B82F6;width:36px;height:36px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div style="font-size:15px;font-weight:700;color:#0F1B3D;">LLM Observability</div>
+          <div style="font-size:12px;color:#64748B;">and Cost Gateway</div>
+        </div>
+      </div>
+
+      <h1 style="font-size:16px;font-weight:600;color:#0F1B3D;">Sign in to continue</h1>
+
+      {% if error %}
+      <div class="error-box">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" action="/login">
+        <div class="form-field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" required autocomplete="username" />
+        </div>
+        <div class="form-field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn-primary">Sign In</button>
+      </form>
+
+      <div class="demo-box">
+        <strong style="color:#0F1B3D;">Seeded demo accounts:</strong><br />
+        Admin: <code>admin</code> / <code>admin123</code> (Admin dashboard + Chat)<br />
+        Viewer: <code>user</code> / <code>user123</code> (Chat only; Admin blocked)
+      </div>
+    </div>
+  </div>
+</body>
+</html>

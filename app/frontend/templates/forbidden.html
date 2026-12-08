@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>403 Forbidden — LLM Observability and Cost Gateway</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <div class="brand-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <div class="brand-title">LLM Observability<br />and Cost Gateway</div>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="/chat" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <span>Chat</span>
+          </a>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <div>
+          <div class="user-meta-name">{{ username }}</div>
+          <div class="user-meta-role">Role: {{ role }}</div>
+        </div>
+        <a href="/logout" class="btn-logout">Logout</a>
+      </div>
+    </aside>
+
+    <main class="main-area" style="justify-content:center;align-items:center;">
+      <div class="auth-card" style="text-align:center;">
+        <div style="font-size:32px;color:#DC2626;margin-bottom:10px;">&#128274;</div>
+        <h1 style="font-size:18px;font-weight:700;color:#0F1B3D;">403 — Admin Access Required</h1>
+        <p style="margin-top:8px;font-size:13.5px;color:#64748B;line-height:1.5;">
+          Your account (<strong>{{ username }}</strong>, role=<code>{{ role }}</code>) does not have permission to access the Admin analytics dashboard.
+        </p>
+        <a href="/chat" class="btn-primary" style="display:inline-block;text-decoration:none;">Go to Chat</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

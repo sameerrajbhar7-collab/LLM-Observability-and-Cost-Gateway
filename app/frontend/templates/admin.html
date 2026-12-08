@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — LLM Observability and Cost Gateway</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell admin-shell">
+    <!-- Left Sidebar (#0B1B33, width ~225px) -->
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <div class="brand-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <div class="brand-title">LLM Observability<br />and Cost Gateway</div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Sidebar Navigation">
+          <a href="/chat" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>Chat</span>
+          </a>
+          <a href="/admin" class="nav-link active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>Admin</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div>
+          <div class="user-meta-name">{{ username }}</div>
+          <div class="user-meta-role">Role: {{ role }}</div>
+        </div>
+        <a href="/logout" class="btn-logout">Logout</a>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Area (#F7F9FC, compact one-screen layout) -->
+    <main class="main-area admin-main">
+      <!-- SECTION 1: KPI CARDS -->
+      <section class="kpi-grid" aria-label="Gateway KPI Metrics">
+        <div class="kpi-card">
+          <div class="kpi-icon-circle kpi-icon-blue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="kpi-label">Total cost</div>
+            <div id="kpi-total-cost" class="kpi-value">--</div>
+            <div id="kpi-total-cost-sub" class="kpi-sub tone-green">--</div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon-circle kpi-icon-purple">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <div>
+            <div class="kpi-label">p95 latency</div>
+            <div id="kpi-p95-latency" class="kpi-value">--</div>
+            <div id="kpi-p95-latency-sub" class="kpi-sub tone-blue">--</div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon-circle kpi-icon-green">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <div>
+            <div class="kpi-label">Cache hit rate</div>
+            <div id="kpi-cache-hit" class="kpi-value">--</div>
+            <div id="kpi-cache-hit-sub" class="kpi-sub tone-green">--</div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon-circle kpi-icon-orange">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="kpi-label">Quality score</div>
+            <div id="kpi-quality" class="kpi-value">--</div>
+            <div id="kpi-quality-sub" class="kpi-sub tone-orange">--</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: COST PER DAY CHART -->
+      <section class="card chart-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              <polyline points="17 6 23 6 23 12"></polyline>
+            </svg>
+            <h2 class="card-title">Cost per day (USD)</h2>
+          </div>
+
+          <select id="chart-range-select" class="range-select" aria-label="Cost chart range">
+            <option value="7" selected>Last 7 days</option>
+            <option value="30">Last 30 days</option>
+            <option value="90">Last 90 days</option>
+          </select>
+        </div>
+
+        <div id="cost-chart-container" class="chart-wrap">
+          <div id="chart-tooltip" class="chart-tooltip">
+            <div id="tooltip-date" class="chart-tooltip-date"></div>
+            <div id="tooltip-cost" class="chart-tooltip-cost"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: RECENT REQUESTS TABLE -->
+      <section class="card table-card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            <h2 class="card-title">Recent requests</h2>
+          </div>
+          <span id="requests-total-label" style="font-size:12px;color:#64748B;">--</span>
+        </div>
+
+        <div class="table-scroll">
+          <table class="requests-table" id="requests-table">
+            <thead>
+              <tr>
+                <th data-sort="question">Question <span class="sort-indicator">⇅</span></th>
+                <th data-sort="model">Model <span class="sort-indicator">⇅</span></th>
+                <th data-sort="cost">Cost <span class="sort-indicator">⇅</span></th>
+                <th data-sort="latency_ms">Latency <span class="sort-indicator">⇅</span></th>
+                <th data-sort="score">Score <span class="sort-indicator">⇅</span></th>
+                <th data-sort="status">Status <span class="sort-indicator">⇅</span></th>
+              </tr>
+            </thead>
+            <tbody id="requests-tbody">
+              <tr>
+                <td colspan="6" style="text-align:center;color:#64748B;padding:24px;">Loading requests...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="table-footer">
+          <span id="pagination-info">Page 1 of 1</span>
+          <div class="pagination-controls">
+            <button id="prev-page-btn" type="button" class="btn-page">Prev</button>
+            <button id="next-page-btn" type="button" class="btn-page">Next</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/js/chart.js"></script>
+  <script src="/static/js/table.js"></script>
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>
