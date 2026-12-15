@@ -183,6 +183,11 @@ def test_password_hashing() -> None:
 
 
 def test_server_side_rbac_and_html_routes(client: TestClient) -> None:
+    # Login page serves password visibility toggle
+    login_page_resp = client.get("/login")
+    assert login_page_resp.status_code == 200
+    assert 'id="toggle-password"' in login_page_resp.text
+
     # Unauthenticated API requests return 401; /admin redirects to /login
     assert client.get("/api/metrics").status_code == 401
     unauth_admin = client.get("/admin", follow_redirects=False)

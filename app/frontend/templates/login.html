@@ -4,7 +4,61 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sign In — LLM Observability and Cost Gateway</title>
-  <link rel="stylesheet" href="/static/css/styles.css" />
+  <link rel="stylesheet" href="/static/css/styles.css?v=3" />
+  <style>
+    /* Scoped password-bar layout so the eye icon always stays cleanly inside the input box */
+    .password-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .password-input-wrap:focus-within {
+      border-color: #1d6fea;
+      box-shadow: 0 0 0 3px rgba(29, 111, 234, 0.12);
+    }
+    .password-input-wrap input {
+      flex: 1;
+      min-width: 0;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      padding: 9px 6px 9px 12px !important;
+      font-size: 13.5px;
+      color: #0f1b3d;
+    }
+    .password-input-wrap input::-ms-reveal,
+    .password-input-wrap input::-ms-clear {
+      display: none;
+    }
+    .password-input-wrap .btn-eye {
+      position: static;
+      transform: none;
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      margin-right: 4px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .password-input-wrap .btn-eye:hover {
+      color: #1d6fea;
+      background: #eff6ff;
+    }
+  </style>
 </head>
 <body>
   <div class="center-screen">
@@ -34,7 +88,28 @@
         </div>
         <div class="form-field">
           <label for="password">Password</label>
-          <input id="password" name="password" type="password" required autocomplete="current-password" />
+          <div class="password-input-wrap">
+            <input id="password" name="password" type="password" required autocomplete="current-password" />
+            <button
+              type="button"
+              id="toggle-password"
+              class="btn-eye"
+              title="Show password"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              <svg id="eye-icon-show" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg id="eye-icon-hide" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+                <path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+                <line x1="2" y1="2" x2="22" y2="22"></line>
+              </svg>
+            </button>
+          </div>
         </div>
         <button type="submit" class="btn-primary">Sign In</button>
       </form>
@@ -46,5 +121,33 @@
       </div>
     </div>
   </div>
+
+  <script>
+    (function () {
+      const passwordInput = document.getElementById("password");
+      const toggleBtn = document.getElementById("toggle-password");
+      const showIcon = document.getElementById("eye-icon-show");
+      const hideIcon = document.getElementById("eye-icon-hide");
+
+      if (!passwordInput || !toggleBtn) return;
+
+      toggleBtn.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+      });
+
+      toggleBtn.addEventListener("click", () => {
+        const isHidden = passwordInput.type === "password";
+        passwordInput.type = isHidden ? "text" : "password";
+        toggleBtn.setAttribute("aria-pressed", String(isHidden));
+        const label = isHidden ? "Hide password" : "Show password";
+        toggleBtn.setAttribute("aria-label", label);
+        toggleBtn.setAttribute("title", label);
+        if (showIcon && hideIcon) {
+          showIcon.style.display = isHidden ? "none" : "block";
+          hideIcon.style.display = isHidden ? "block" : "none";
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
