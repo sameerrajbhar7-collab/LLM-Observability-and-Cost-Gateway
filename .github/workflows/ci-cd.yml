@@ -10,7 +10,7 @@ on:
       - main
 
 env:
-  IMAGE_NAME: sameerrajbhar/llm-observability-gateway
+  IMAGE_REPO: llm-observability-gateway
   CONTAINER_NAME: llm-observability-gateway
 
 jobs:
@@ -90,16 +90,16 @@ jobs:
       - name: Build Docker image
         run: |
           docker build \
-            -t ${{ env.IMAGE_NAME }}:latest \
-            -t ${{ env.IMAGE_NAME }}:${{ github.sha }} .
+            -t ${{ secrets.username }}/${{ env.IMAGE_REPO }}:latest \
+            -t ${{ secrets.username }}/${{ env.IMAGE_REPO }}:${{ github.sha }} .
 
       - name: Push latest image
         run: |
-          docker push ${{ env.IMAGE_NAME }}:latest
+          docker push ${{ secrets.username }}/${{ env.IMAGE_REPO }}:latest
 
       - name: Push commit image
         run: |
-          docker push ${{ env.IMAGE_NAME }}:${{ github.sha }}
+          docker push ${{ secrets.username }}/${{ env.IMAGE_REPO }}:${{ github.sha }}
 
 
   # ==========================
@@ -129,7 +129,7 @@ jobs:
               --password-stdin
 
             echo "Pulling latest Docker image..."
-            docker pull ${{ env.IMAGE_NAME }}:latest
+            docker pull ${{ secrets.username }}/${{ env.IMAGE_REPO }}:latest
 
             echo "Stopping old container..."
             docker stop ${{ env.CONTAINER_NAME }} || true
@@ -148,7 +148,7 @@ jobs:
               --restart unless-stopped \
               -p 80:8000 \
               $ENV_ARG \
-              ${{ env.IMAGE_NAME }}:latest
+              ${{ secrets.username }}/${{ env.IMAGE_REPO }}:latest
 
             echo "Cleaning unused images..."
             docker image prune -af
