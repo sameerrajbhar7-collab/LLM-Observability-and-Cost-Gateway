@@ -75,6 +75,8 @@ jobs:
     needs: test
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    env:
+      IMAGE_NAME: ${{ secrets.username }}/${{ env.IMAGE_REPO }}
 
     steps:
 
@@ -90,16 +92,16 @@ jobs:
       - name: Build Docker image
         run: |
           docker build \
-            -t ${{ secrets.username }}/${{ env.IMAGE_REPO }}:latest \
-            -t ${{ secrets.username }}/${{ env.IMAGE_REPO }}:${{ github.sha }} .
+            -t ${{ env.IMAGE_NAME }}:latest \
+            -t ${{ env.IMAGE_NAME }}:${{ github.sha }} .
 
       - name: Push latest image
         run: |
-          docker push ${{ secrets.username }}/${{ env.IMAGE_REPO }}:latest
+          docker push ${{ env.IMAGE_NAME }}:latest
 
       - name: Push commit image
         run: |
-          docker push ${{ secrets.username }}/${{ env.IMAGE_REPO }}:${{ github.sha }}
+          docker push ${{ env.IMAGE_NAME }}:${{ github.sha }}
 
 
   # ==========================
@@ -110,6 +112,8 @@ jobs:
     needs: docker
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    env:
+      IMAGE_NAME: ${{ secrets.username }}/${{ env.IMAGE_REPO }}
 
     steps:
 
@@ -129,7 +133,7 @@ jobs:
               --password-stdin
 
             echo "Pulling latest Docker image..."
-            docker pull ${{ secrets.username }}/${{ env.IMAGE_REPO }}:latest
+            docker pull ${{ env.IMAGE_NAME }}:latest
 
             echo "Stopping old container..."
             docker stop ${{ env.CONTAINER_NAME }} || true
@@ -148,7 +152,7 @@ jobs:
               --restart unless-stopped \
               -p 80:8000 \
               $ENV_ARG \
-              ${{ secrets.username }}/${{ env.IMAGE_REPO }}:latest
+              ${{ env.IMAGE_NAME }}:latest
 
             echo "Cleaning unused images..."
             docker image prune -af
